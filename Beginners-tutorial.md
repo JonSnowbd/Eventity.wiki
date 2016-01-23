@@ -25,7 +25,7 @@ Entities are in charge of adding components to themselves via the method `add()`
 Or if you're getting fancy, you can chain both thew new and add methods:
 `ecs.new("player").add(PositionComponent)`
 
-You can also query Entities, with the `ecs.list([])` method. Forgoing parameters will simply return every entity
+You can also query Entities, with the `ecs.list(["list", "of", "components")` method. Forgoing parameters will simply iterate over every entity as a Generator.
 
 ## Components
 
@@ -42,9 +42,9 @@ ecs("player").add(PositionComponent)
 ```
 Easy right? Hmm.. Now what if you didn't want player to start at 0,0? Well, it's easy:
 
-`ecs("player").add(PositionComponent, { "x": 300, "y": 300 })`
+`ecs("player").add(PositionComponent, x=300, y=300 )`
 
-The optional secondary parameter lets you override data from the Component itself.
+Everything after the component parameter are keyword arguments to override or add one-off(not recommended) bits.
 
 ## Systems
 
