@@ -65,10 +65,9 @@ PositionComponent = {
 
 class MovementSystem(System):
     def set_up(self, eventmanager):
-        self.limits = ["position"]
-        eventmanager.on("move", self.move)
+        eventmanager.subscribe(self.move, "move")
     def move(self, data):
-        for entity in self.entities(): # This is sadly something you'll have to know exists
+        for entity in self.ecs.list(["position"]):
             entity.position["x"] += 10
             print("moving " + entity.id + " to " + str(entity.position))
 
@@ -89,11 +88,10 @@ Here we extend System, which we imported from ECS, this handles a bit of the log
 
 ```
 def set_up(self, eventmanager):
-    self.limits = ["position"]
     eventmanager.on("move", self.move)
 ```
 
-For systems, this will be your new constructor. This gets called by `System`'s `__init__`. Here we set limits for this system, we only want it to affect entities that have the `position` component on them. So, if we were to add a new entity with the position component, they too will get shifted 10 on their x axis. Give it a try!
+For systems, this will be your new constructor. This gets called by `System`'s `__init__`.
 
 Passed into `set_up()` is the internal private Event Manager. This is your one shot at talking to it, so make it count. In this case we ask it to run `self.move(data)` when `ecs` is sent the "move" trigger. You can have as many triggers on one system as you like, but try to keep Systems short and concise to what it does.
 
