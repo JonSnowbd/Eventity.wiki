@@ -55,7 +55,8 @@ class MovementSystem(System):
 
 ecs.register(MovementSystem)
 
-ecs.new("player").add(_position)
+ecs.new("player")
+ecs.add(ecs("player"), _position)
 
 ecs.send("move")
 ecs.send("move")
