@@ -2,7 +2,7 @@
 ---
 Eventity is an easy to use mix of Event, Entity, Component, and Systems. To get started all you need to do is import ecs from ECS.
 
-`from eventity import ecs`
+`from eventity import ecs, System, Component`
 
 from here the world is your oyster. See subsections for information on each part of eventity.
 
@@ -19,24 +19,17 @@ or, to create a useful Named entity:
 Accessing these entities are also super simple and inspired by Jquery:
 `ecs("player")`
 
-Entities are in charge of adding components to themselves via the method `add()`.
-`ecs("player").add(PositionComponent)`
-
-Or if you're getting fancy, you can chain both thew new and add methods:
-`ecs.new("player").add(PositionComponent)`
-
-You can also query Entities, with the `ecs.list([])` method. Forgoing parameters will simply return every entity
-
 ## Components
 
 Components are sets of data attached to entities. they comprise most of what an entity is. This is for things like positions, velocities, images, speech, anything. They are simple, plain dictionaries:
 ```
-PositionComponent = Component("position", x=0, y=0)
-ecs("player").add(PositionComponent)
+_position = Component("position", x=0, y=0)
+player = ecs.new("player)
+ecs.add(player, _position)
 ```
 Easy right? Hmm.. Now what if you didn't want player to start at 0,0? Well, it's easy:
 
-`ecs("player").add(PositionComponent, x=100, y=200)`
+`ecs.add(player, _position, x=100, y=200)`
 
 The optional kwargs let you override any component's data as its added.
 
@@ -49,7 +42,7 @@ Systems are of course Javascript in this metaphor, they're going to drive our ap
 ```
 from eventity import ecs, System, Component
 
-PositionComponent = Component("position", x=0, y=0)
+_position = Component("position", x=0, y=0)
 
 class MovementSystem(System):
     def set_up(self, eventmanager):
@@ -62,7 +55,7 @@ class MovementSystem(System):
 
 ecs.register(MovementSystem)
 
-ecs.new("player").add(PositionComponent)
+ecs.new("player").add(_position)
 
 ecs.send("move")
 ecs.send("move")
@@ -91,6 +84,6 @@ def move(data):
         print("moving " + entity.id + " to " + str(entity.position))
 ```
 
-Here we define the class method that the eventmanager will call when it hears "move". With most of these methods you'd receive the target in the data packet you send with `ecs.send("move", amount = 30)` but in this case we have no specific target, so we'll just query `ecs` for all the entities within our limits with `self.entities()`
+Here we define the class method that the eventmanager will call when it hears "move". With most of these methods you'd receive the target in the data packet you send with `ecs.send("move", amount = 30)` but in this case we have no specific target, so we'll just query `ecs` for all the entities with the position component `self.ecs.list(["position"])`
 
 As you can see, all the data belonging to each component is neatly stored within the class attribute of the same name, as a dictionary, you can do anything you want with the data, just make sure you only adjust data of the components you specified.
